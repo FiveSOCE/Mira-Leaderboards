@@ -1,10 +1,14 @@
 # MiraLeaderboards
 
-MiraLeaderboards is the generic ranking engine for the Mira Paper server suite. It lets other plugins publish named scores into persistent leaderboards instead of each feature maintaining its own ranking implementation.
-
 ## Download
 
-[**Download MiraLeaderboards v0.1.1**](https://github.com/FiveSOCE/Mira-Leaderboards/releases/download/v0.1.2/MiraLeaderboards-0.1.2.jar)
+**Latest compatibility release: v0.1.2**
+
+[**Download MiraLeaderboards-0.1.2.jar**](https://github.com/FiveSOCE/Mira-Leaderboards/releases/download/v0.1.2/MiraLeaderboards-0.1.2.jar)
+
+[View all releases](https://github.com/FiveSOCE/Mira-Leaderboards/releases)
+
+MiraLeaderboards is the generic ranking engine for the Mira Paper server suite. It lets other plugins publish named scores into persistent leaderboards instead of each feature maintaining its own ranking implementation.
 
 ## Requirements / Dependencies
 
