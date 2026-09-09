@@ -4,7 +4,7 @@ MiraLeaderboards is the generic ranking engine for the Mira Paper server suite. 
 
 ## Download
 
-[**Download MiraLeaderboards v0.1.1**](https://github.com/FiveSOCE/Mira-Leaderboards/releases/download/v0.1.1/MiraLeaderboards-0.1.1.jar)
+[**Download MiraLeaderboards v0.1.1**](https://github.com/FiveSOCE/Mira-Leaderboards/releases/download/v0.1.2/MiraLeaderboards-0.1.2.jar)
 
 ## Requirements / Dependencies
 
