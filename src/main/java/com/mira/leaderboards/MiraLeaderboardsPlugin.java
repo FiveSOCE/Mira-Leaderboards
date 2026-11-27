@@ -67,7 +67,7 @@ public final class MiraLeaderboardsPlugin extends JavaPlugin implements Listener
         Bukkit.getScheduler().runTaskTimer(this, () -> boards.snapshotAll("scheduled"), snapshotTicks, snapshotTicks);
         boards.synchronizeSeason(currentSeasonId());
 
-        getLogger().info("MiraLeaderboards v" + getPluginMeta().getVersion() + " enabled with "
+        getLogger().info("MiraLeaderboards v" + getDescription().getVersion() + " enabled with "
                 + boards.boardIds().size() + " board(s).");
     }
 
@@ -964,7 +964,7 @@ public final class MiraLeaderboardsPlugin extends JavaPlugin implements Listener
 
         @Override public @NotNull String getIdentifier() { return "miraleaderboards"; }
         @Override public @NotNull String getAuthor() { return "FiveS"; }
-        @Override public @NotNull String getVersion() { return plugin.getPluginMeta().getVersion(); }
+        @Override public @NotNull String getVersion() { return plugin.getDescription().getVersion(); }
         @Override public boolean persist() { return true; }
 
         @Override
