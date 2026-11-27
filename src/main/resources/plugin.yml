@@ -1,7 +1,7 @@
 name: MiraLeaderboards
 version: ${version}
 main: com.mira.leaderboards.MiraLeaderboardsPlugin
-api-version: '1.21'
+api-version: '1.18'
 author: FiveS
 depend: [MiraCore]
 softdepend: [PlaceholderAPI, MiraSeasons, MiraFactions, MiraPinata, MiraBounties, MiraPlaytime, MiraOutposts, MiraCrates]
