@@ -697,7 +697,7 @@ public final class MiraLeaderboardsPlugin extends JavaPlugin implements Listener
             List<Snapshot> values = history.get(boardId(board));
             return values == null || values.isEmpty()
                     ? Optional.empty()
-                    : Optional.of(values.getLast().timestamp());
+                    : Optional.of(values.get(values.size() - 1).timestamp());
         }
 
         synchronized void synchronizeSeason(String newSeasonId) {
@@ -759,7 +759,7 @@ public final class MiraLeaderboardsPlugin extends JavaPlugin implements Listener
 
         private Snapshot latestSnapshot(String board) {
             List<Snapshot> values = history.get(board);
-            return values == null || values.isEmpty() ? null : values.getLast();
+            return values == null || values.isEmpty() ? null : values.get(values.size() - 1);
         }
 
         private BoardEntry find(String board, String stableIdOrDisplayName) {
