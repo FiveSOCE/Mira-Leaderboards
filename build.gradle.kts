@@ -16,9 +16,9 @@ val miraCoreVersion = "0.6.1-1.18.2"
 val miraCoreSha256 = "91a1aacad3f1249877afdd5381d83998c33251bf08a30711f2a15c580feaee39"
 val miraCoreJar = layout.projectDirectory.file("libs/MiraCore_1.18.2.jar").asFile
 
-val miraSeasonsVersion = "0.1.1"
-val miraSeasonsSha256 = "b6531bde83163bc38ac755457e3306cf9c15709ea5c9c2047fc71b7a186941ca"
-val miraSeasonsJar = layout.projectDirectory.file("libs/MiraSeasons-$miraSeasonsVersion.jar").asFile
+val miraSeasonsVersion = "0.1.2-1.18.2"
+val miraSeasonsSha256 = "a50f568f6901ac405ea9da4eab3d05a82456818936927c51c3aa4dde37920913"
+val miraSeasonsJar = layout.projectDirectory.file("libs/MiraSeasons_1.18.2.jar").asFile
 
 fun sha256(file: File): String {
     val digest = MessageDigest.getInstance("SHA-256")
@@ -40,7 +40,7 @@ val downloadMiraDependencies by tasks.registering {
             miraCoreSha256
         )
         downloadVerified(
-            "https://github.com/FiveSOCE/Mira-Seasons/releases/download/v$miraSeasonsVersion/MiraSeasons-$miraSeasonsVersion.jar",
+            "https://github.com/FiveSOCE/Mira-Seasons/releases/download/dev-1.18.2/MiraSeasons_1.18.2.jar",
             miraSeasonsJar,
             miraSeasonsSha256
         )
