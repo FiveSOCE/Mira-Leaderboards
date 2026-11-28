@@ -6,7 +6,7 @@ on:
     branches: ['compat/1.18.2']
   workflow_dispatch:
 permissions:
-  contents: read
+  contents: write
 jobs:
   compile-legacy:
     runs-on: ubuntu-latest
@@ -33,3 +33,17 @@ jobs:
           name: legacy-1.18.2-unverified-runtime
           path: build/libs/*_1.18.2.jar
           if-no-files-found: error
+
+      - name: Publish legacy prerelease after green CI
+        if: success() && github.event_name == 'push'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="dev-1.18.2"
+          JAR="build/libs/MiraLeaderboards_1.18.2.jar"
+          test -s "$JAR"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" "$JAR" --clobber
+          else
+            gh release create "$TAG" "$JAR" --target "${{ github.sha }}" --prerelease --title "MiraLeaderboards Paper 1.18.2 build candidate" --notes "CI-compiled Paper 1.18.2 Java 17 build. Runtime testing still required."
+          fi
