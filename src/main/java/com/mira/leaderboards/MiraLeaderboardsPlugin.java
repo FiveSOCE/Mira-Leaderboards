@@ -673,7 +673,7 @@ public final class MiraLeaderboardsPlugin extends JavaPlugin implements Listener
             List<Snapshot> list = history.computeIfAbsent(id, ignored -> new ArrayList<>());
             list.add(snapshot);
             int keep = Math.max(1, plugin.getConfig().getInt("snapshot.history-limit", 48));
-            while (list.size() > keep) list.removeFirst();
+            while (list.size() > keep) list.remove(0);
             invalidate(id);
             saveSnapshots();
             return true;
