@@ -1,12 +1,14 @@
 
-## Version-specific source branches
+## Downloads and compatibility
 
-- **Modern Paper 1.21.11 and newer:** [main](https://github.com/FiveSOCE/Mira-Leaderboards/tree/main) (existing implementation, retained unchanged).
-- **Legacy Paper 1.18.2 / Java 17:** [compat/1.18.2](https://github.com/FiveSOCE/Mira-Leaderboards/tree/compat/1.18.2) (migration branch, with an automated compile check).
+| Server target | Java | Final JAR name | Download |
+| --- | --- | --- | --- |
+| **Paper 1.18.2** | 17 | `MiraLeaderboards_1.18.2.jar` | [Download 1.18.2 JAR](https://github.com/FiveSOCE/Mira-Leaderboards/releases/download/dev-1.18.2/MiraLeaderboards_1.18.2.jar) |
+| **Paper 1.21.11–26.2** | Java 21 baseline; Paper 26.2 may require Java 25 | Not released | Not released |
 
-**Important:** The legacy branch explicitly targets the Paper 1.18.2 API, but runtime support and working release downloads are **not yet verified**. Do not substitute the modern JAR for the legacy version. The build workflow must pass and 1.18.2 server testing must be completed before this can be marked a supported release.
+Install only one versioned JAR. Release assets are published; complete in-game compatibility is not implied by compilation.
 
-# MiraLeaderboards
+[Legacy source](https://github.com/FiveSOCE/Mira-Leaderboards/tree/compat/1.18.2) · [Modern source](https://github.com/FiveSOCE/Mira-Leaderboards) · [All releases](https://github.com/FiveSOCE/Mira-Leaderboards/releases)
 
 ## Download
 
