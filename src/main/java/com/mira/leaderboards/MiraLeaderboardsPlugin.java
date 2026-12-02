@@ -35,8 +35,8 @@ import java.nio.charset.StandardCharsets;
 import java.text.DecimalFormat;
 import java.util.*;
 
-public final class MiraLeaderboardsPlugin extends JavaPlugin implements Listener {
-    private static final String PREFIX = "&5&lMira &8>> &r";
+public class MiraLeaderboardsPlugin extends JavaPlugin implements Listener {
+    private static final String PREFIX = "&5&lValkyria &8>> &r";
 
     private MiraCore core;
     private BoardService boards;
@@ -54,9 +54,9 @@ public final class MiraLeaderboardsPlugin extends JavaPlugin implements Listener
                 "Stable-ID boards, snapshots, season resets and cached Top N ready");
 
         Objects.requireNonNull(getCommand("leaderboard")).setExecutor(this);
-        Objects.requireNonNull(getCommand("mleaderboard")).setExecutor(this);
+        Objects.requireNonNull(getCommand("valkyrialeaderboard")).setExecutor(this);
         Objects.requireNonNull(getCommand("leaderboard")).setTabCompleter(this);
-        Objects.requireNonNull(getCommand("mleaderboard")).setTabCompleter(this);
+        Objects.requireNonNull(getCommand("valkyrialeaderboard")).setTabCompleter(this);
         getServer().getPluginManager().registerEvents(this, this);
 
         if (Bukkit.getPluginManager().isPluginEnabled("PlaceholderAPI")) {
@@ -67,7 +67,7 @@ public final class MiraLeaderboardsPlugin extends JavaPlugin implements Listener
         Bukkit.getScheduler().runTaskTimer(this, () -> boards.snapshotAll("scheduled"), snapshotTicks, snapshotTicks);
         boards.synchronizeSeason(currentSeasonId());
 
-        getLogger().info("MiraLeaderboards v" + getPluginMeta().getVersion() + " enabled with "
+        getLogger().info("ValkyriaLeaderboards v" + getPluginMeta().getVersion() + " enabled with "
                 + boards.boardIds().size() + " board(s).");
     }
 

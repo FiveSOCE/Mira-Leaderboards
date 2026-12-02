@@ -1,6 +1,7 @@
-name: MiraLeaderboards
+name: ValkyriaLeaderboards
+provides: [MiraLeaderboards]
 version: ${version}
-main: com.mira.leaderboards.MiraLeaderboardsPlugin
+main: com.valkyria.leaderboards.ValkyriaLeaderboardsPlugin
 api-version: '1.21'
 author: FiveS
 depend: [MiraCore]
@@ -10,10 +11,15 @@ commands:
     aliases: [lb]
     description: View a leaderboard
     usage: /leaderboard <board> [page]
-  mleaderboard:
-    aliases: [mlb]
-    description: Manage Mira leaderboards
-    usage: /mleaderboard <set|add|remove|clear|list|gui|scope|snapshot>
+  valkyrialeaderboard:
+    aliases: [mleaderboard, mlb, valkyrialeaderboards]
+    description: Manage Valkyria leaderboards
+    usage: /valkyrialeaderboard <set|add|remove|clear|list|gui|scope|snapshot>
 permissions:
   miraleaderboards.admin:
     default: op
+
+  valkyrialeaderboards.admin:
+    default: false
+    children:
+      miraleaderboards.admin: true
