@@ -700,6 +700,24 @@ public class MiraLeaderboardsPlugin extends JavaPlugin implements Listener {
                     : Optional.of(values.getLast().timestamp());
         }
 
+        synchronized void resetEndedSeason(String season) {
+            for (Board board : boards.values()) {
+                if (board.scope != BoardScope.SEASONAL) continue;
+                if (!board.seasonId.isBlank() && !board.seasonId.equalsIgnoreCase(season))
+                    throw new IllegalStateException("Season mismatch for " + board.id);
+            }
+            for (Board board : boards.values()) {
+                if (board.scope != BoardScope.SEASONAL) continue;
+                board.seasonId = season;
+                String reason = "season-end:" + season;
+                if (history.getOrDefault(board.id, List.of()).stream().noneMatch(s -> reason.equals(s.reason())))
+                    snapshot(board.id, reason);
+                board.entries.clear();
+                invalidate(board.id);
+            }
+            saveAll();
+        }
+
         synchronized void synchronizeSeason(String newSeasonId) {
             if (newSeasonId == null || newSeasonId.isBlank()) return;
             boolean changed = false;
@@ -839,7 +857,7 @@ public class MiraLeaderboardsPlugin extends JavaPlugin implements Listener {
             try {
                 yaml.save(boardFile);
             } catch (IOException exception) {
-                plugin.getLogger().severe("Failed to save leaderboards.yml: " + exception.getMessage());
+                throw new IllegalStateException("Failed to save leaderboards.yml", exception);
             }
         }
 
@@ -910,7 +928,7 @@ public class MiraLeaderboardsPlugin extends JavaPlugin implements Listener {
             try {
                 yaml.save(snapshotFile);
             } catch (IOException exception) {
-                plugin.getLogger().severe("Failed to save snapshots.yml: " + exception.getMessage());
+                throw new IllegalStateException("Failed to save snapshots.yml", exception);
             }
         }
 
@@ -1026,5 +1044,14 @@ public class MiraLeaderboardsPlugin extends JavaPlugin implements Listener {
             }
             return null;
         }
+    }
+
+    public void validateSeasonReset(String target, String season) {
+        if (!"SEASONAL_LEADERBOARDS".equals(target) || season == null || !season.matches("[A-Za-z0-9_-]{1,48}") || !org.bukkit.Bukkit.isPrimaryThread() || !org.bukkit.Bukkit.getOnlinePlayers().isEmpty() || boards == null)
+            throw new IllegalStateException("Invalid seasonal reset or active players");
+    }
+    public void resetSeasonData(String target, String season) throws Exception {
+        validateSeasonReset(target, season);
+        boards.resetEndedSeason(season);
     }
 }
