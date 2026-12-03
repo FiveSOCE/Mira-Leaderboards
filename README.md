@@ -7,9 +7,9 @@ Persistent configurable server leaderboards with named boards, publishable stati
 | Server target | Java | Final JAR name | Download |
 | --- | --- | --- | --- |
 | **Paper 1.18.2** | 17 | `MiraLeaderboards_1.18.2.jar` | [Download 1.18.2 JAR](https://github.com/FiveSOCE/Valkyria-Leaderboards/releases/download/dev-1.18.2/MiraLeaderboards_1.18.2.jar) |
-| **Paper 1.21.11–26.3** | Java 21 baseline; Paper 26.3 requires Java 25 | `ValkyriaLeaderboards_1.21.11-26.3.jar` | [Download modern ValkyriaLeaderboards JAR](https://github.com/FiveSOCE/Valkyria-Leaderboards/releases/download/valkyria-modern-1.21.11-26.3/ValkyriaLeaderboards_1.21.11-26.3.jar) |
+| **Paper 1.21.11–26.3** | Java 21 baseline; Paper 26.3 requires Java 25 | `ValkyriaLeaderboards_1.21.11-26.3.jar` | [Download modern JAR](https://github.com/FiveSOCE/Valkyria-Leaderboards/releases/download/valkyria-modern-1.21.11-26.3/ValkyriaLeaderboards_1.21.11-26.3.jar) |
 
-**Build status:** Modern compatibility jobs, baseline build and release download verification passed in CI. In-game testing remains outstanding.
+**Build status:** Modern build passed ([CI run 47096169191](https://github.com/FiveSOCE/Valkyria-Leaderboards/actions/runs/47096169191), source `3dbfb30`). Published JAR SHA-256: `0d7f3d6e878d23d5f870807e60ad8c033a191ee8f0295f4248dc53df003a3653`. Live integration testing remains outstanding.
 
 **Installation:** Back up plugin data, remove older JAR copies and install only the build matching your server. Never install both builds together.
 
@@ -100,3 +100,9 @@ The original `MiraLeaderboardsApi` methods remain available. v0.1.1 adds stable-
 ## Migration compatibility
 
 Existing leaderboard scores, snapshots, permission nodes, placeholder identifiers and integration APIs remain supported. `/valkyrialeaderboard` retains `/mleaderboard` and `/mlb`. Back up both data directories before migration; files are copied without overwriting destination files. Do not run both JARs.
+
+## Seasons integration (modern build)
+
+Archives and clears SEASONAL boards; ALL_TIME boards retained.
+
+Use only on a disposable staging server until full integration testing passes.
